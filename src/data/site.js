@@ -48,7 +48,7 @@ export const bio = {
     {
       label: 'Kazakhstan',
       years: 'now',
-      text: 'At **BI Group** I helped shape a new landscape planning and product strategy function. From July 2025 to December 2026 I worked with **UNDP Kazakhstan** on urban resilience and climate adaptation in **Petropavlovsk**. I remain a co-founder of **Q88**, and I founded **Ayel&Qala**, an initiative supporting women in urban development.',
+      text: 'At **BI Group** I worked within a new direction for landscape master planning. From July 2025 to December 2026 I worked with **UNDP Kazakhstan** on urban resilience and climate adaptation in **Petropavlovsk**. I remain a co-founder of **Q88**, and I founded **Ayel&Qala**, an initiative supporting women in urban development.',
     },
   ],
 };

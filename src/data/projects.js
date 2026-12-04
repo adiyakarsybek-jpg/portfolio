@@ -83,33 +83,20 @@ export const projects = [
     location: 'Astana, Kazakhstan',
     years: '2025–2026',
     status: 'completed',
-    themes: ['Product Strategy', 'Green Infrastructure', 'Standards'],
+    themes: ['Landscape Planning', 'Product Strategy'],
     expertise: ['strategy', 'climate', 'partnerships'],
     summary:
-      'A new corporate unit for landscape and green-infrastructure master planning at Kazakhstan’s largest developer.',
+      'Work within BI Group’s new direction for landscape master planning, in close contact with the company’s landscape architects and designers.',
     context:
-      'BI Group develops residential and mixed-use districts across Kazakhstan. The company set up a new product line for landscape master planning across its projects.',
-    challenge:
-      'Bring corporate landscape standards in line with sustainability goals and international practice, and make them work across the company and its design partners.',
+      'BI Group develops residential and mixed-use districts across Kazakhstan and has been building landscape master planning as a new direction for its projects.',
     role:
-      'As Manager for Landscape Master Plan Product Development, I established and led the new unit and supervised its landscape designers.',
-    approach: [
-      'Research and gap analysis of corporate landscape standards against international practice.',
-      'A resident-participation survey to ground landscape planning in community needs.',
-      'Digitalisation of design standards and landscape design processes, including Revit.',
-      'Company-wide rollout together with design firms.',
-    ],
-    outputs: [
-      'Updated corporate landscape standards and regulations',
-      'Resident survey — first phase of data collection completed',
-      'Digital design standards for landscape projects',
-    ],
-    outcomes: '[Outcome to be confirmed]',
-    collaborators: ['BI Group design and development teams', 'Partner design firms'],
+      'As Manager for Landscape Master Plan Product Development, I worked within the company’s new landscape master planning direction, liaised with landscape architects and designers across the company, and provided strategic oversight of the process.',
+    approach: [],
+    outputs: [],
+    collaborators: [],
     gallery: [],
     docs: [],
     links: [],
-    credits: '[Confirm confidentiality and which materials may be shown]',
   },
 
   /* ------------------------------------------------------------------ 03 */

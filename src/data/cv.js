@@ -36,10 +36,8 @@ export const cv = {
       {
         role: 'Manager — Landscape Master Plan Product Development', org: 'BI Group (BI Development)', place: 'Astana', period: 'Jun 2025 – Jan 2026',
         points: [
-          'Established and led a new corporate unit for landscape and green-infrastructure master planning at Kazakhstan’s largest developer.',
-          'Redeveloped corporate landscape standards and regulations in line with sustainability goals and international best practice.',
-          'Designed and launched a resident-participation survey; completed the first data-collection phase.',
-          'Supervised landscape designers and drove the digitalisation of design standards (incl. Revit).',
+          'Worked within the company’s new landscape master planning direction.',
+          'Liaised with landscape architects and designers across the company and provided strategic oversight of the process.',
         ],
       },
       {
@@ -124,9 +122,8 @@ export const cv = {
       {
         role: 'Менеджер, разработка продукта «Ландшафтный мастер-план»', org: 'BI Group', period: 'Июнь 2025 — Февраль 2026',
         points: [
-          'Создала новое корпоративное направление по ландшафтному мастер-планированию для крупнейшего девелопера Центральной Азии.',
-          'Обновила корпоративные стандарты и регламенты в области ландшафта; инициировала и внедрила цифровизацию проектных процессов в благоустройстве.',
-          'Координировала внедрение решений на уровне всей компании совместно с проектными компаниями.',
+          'Работала в новом направлении компании по развитию ландшафтного мастер-планирования.',
+          'Взаимодействовала с ландшафтными архитекторами и дизайнерами всей компании и стратегически курировала этот процесс.',
         ],
       },
       {
