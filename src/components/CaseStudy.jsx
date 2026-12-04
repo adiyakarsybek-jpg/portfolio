@@ -211,6 +211,11 @@ function ExperienceView({ p, number, prev, next }) {
           </div>
         </header>
 
+        <figure className="mt-10 md:mt-14">
+          <Cover project={p} className="aspect-[16/9] w-full" />
+          <figcaption className="label text-mute mt-2">{t('exp.illustration')}</figcaption>
+        </figure>
+
         <section className="grid grid-cols-12 gap-x-4 md:gap-x-6 mt-14 md:mt-20">
           <dl className="col-span-12 md:col-span-9 md:col-start-4 border-t border-strong">
             {rows.map(([k, v]) => (

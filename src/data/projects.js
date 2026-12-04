@@ -34,6 +34,7 @@ export const projects = [
     slug: 'undp-petropavlovsk',
     featured: true,
     kind: 'experience',
+    art: 'resilience',
     title: 'National Consultant on Urban Planning',
     client: 'United Nations Development Programme (UNDP)',
     location: 'Kazakhstan',

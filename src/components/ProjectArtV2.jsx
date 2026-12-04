@@ -27,6 +27,7 @@ const LABELS = {
     sidewalk: 'SIDEWALK', brt: 'BRT LANE', trees: 'TREES', car: 'TRAFFIC',
     community: 'COMMUNITY', network: 'NETWORK', leadership: 'LEADERSHIP',
     interviews: 'INTERVIEWS', representation: 'REPRESENTATION', leading: 'LEADERSHIP', decisions: 'DECISION-MAKING',
+    water: 'WATER', riskZone: 'RISK ZONE', adaptation: 'ADAPTATION',
   },
   ru: {
     akimat: 'АКИМАТ', bc: 'БРИТАНСКИЙ СОВЕТ', kbtu: 'КБТУ',
@@ -36,6 +37,7 @@ const LABELS = {
     sidewalk: 'ТРОТУАР', brt: 'BRT', trees: 'ДЕРЕВЬЯ', car: 'ПРОЕЗЖАЯ ЧАСТЬ',
     community: 'СООБЩЕСТВО', network: 'СЕТЬ', leadership: 'ЛИДЕРСТВО',
     interviews: 'ИНТЕРВЬЮ', representation: 'ПРЕДСТАВЛЕННОСТЬ', leading: 'ЛИДЕРСТВО', decisions: 'ПРИНЯТИЕ РЕШЕНИЙ',
+    water: 'ВОДА', riskZone: 'ЗОНА РИСКА', adaptation: 'АДАПТАЦИЯ',
   },
 };
 
@@ -56,6 +58,45 @@ function Pathway({ ds, width = 6, opacity = 0.5 }) {
    One step-free spine from the entrance into the main play space, with
    short branches to three smaller spaces — a clear hierarchy, no steps.
    Pink marks the entrance and the accessible centre of the main space. */
+/* Climate-resilient planning, as a concept: an abstract town plan above a
+   body of water, dashed risk contours between them, and one pink line where
+   planning adapts the edge. Not a map of any real place. */
+function Resilience({ id, L }) {
+  const shore = 'M60 212 C 120 196, 160 230, 220 214 S 300 192, 350 204';
+  const blocks = [
+    [104, 46, 30, 20], [140, 46, 44, 20], [190, 46, 26, 20], [222, 46, 40, 20], [268, 50, 30, 16],
+    [104, 72, 22, 26], [132, 72, 36, 26], [174, 72, 42, 18], [222, 72, 24, 26], [252, 72, 46, 22],
+    [110, 104, 34, 20], [150, 104, 26, 20], [182, 100, 38, 24], [226, 104, 30, 18], [262, 100, 32, 22],
+    [122, 130, 30, 16], [158, 130, 40, 18], [204, 130, 28, 16], [238, 128, 36, 18],
+  ];
+  const atRisk = new Set([16, 17]);
+  return (
+    <>
+      <defs>
+        <pattern id={`${id}-hatch`} width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <line x1="0" y1="0" x2="0" y2="4" stroke={PINK} strokeWidth="0.8" />
+        </pattern>
+      </defs>
+      {/* water: banks and fine surface lines */}
+      {[0, 4, 8, 12, 16, 20, 24, 28].map((dy) => (
+        <path key={dy} d={shore} transform={`translate(0 ${dy})`} fill="none" stroke={INK} strokeWidth={dy === 0 ? 0.9 : 0.4} opacity={dy === 0 ? 0.75 : 0.22} />
+      ))}
+      {/* risk contours */}
+      <path d={shore} transform="translate(0 -22)" fill="none" stroke={INK} strokeWidth="0.6" strokeDasharray="3 4" opacity="0.5" />
+      <path d={shore} transform="translate(0 -44)" fill="none" stroke={INK} strokeWidth="0.6" strokeDasharray="3 4" opacity="0.32" />
+      {/* town plan */}
+      {blocks.map(([x, y, w, h], i) => (
+        <rect key={i} x={x} y={y} width={w} height={h} fill={atRisk.has(i) ? `url(#${id}-hatch)` : 'none'} stroke={atRisk.has(i) ? PINK : INK} strokeWidth={atRisk.has(i) ? 0.9 : 0.6} opacity={atRisk.has(i) ? 1 : 0.55} />
+      ))}
+      {/* adapted edge */}
+      <path d={shore} transform="translate(0 -11)" fill="none" stroke={PINK} strokeWidth="2.2" strokeLinecap="round" />
+      <Label x={312} y={172} anchor="end" fill={PINK} opacity={1}>{L.adaptation}</Label>
+      <Label x={100} y={177}>{L.riskZone}</Label>
+      <Label x={300} y={246} anchor="end">{L.water}</Label>
+    </>
+  );
+}
+
 function Play({ L }) {
   const main = [200, 128, 44];
   const spaces = [
@@ -412,6 +453,7 @@ function Transit() {
 }
 
 const MOTIFS = {
+  resilience: Resilience,
   landscape: Landscape, play: Play, network: Network, twin: Strategy, streets: Street, women: Rings, research: Research,
   crossing: Crossing, trees: Trees, homes: Homes, contours: Contours, blocks: Blocks, leaves: Leaves, stadium: Stadium, river: RiverEdge, transit: Transit,
 };

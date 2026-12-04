@@ -25,45 +25,7 @@ export function Cover({ project, className = '', water }) {
   );
 }
 
-/* Text-only card for a professional experience (no imagery). */
-function ExperienceCard({ project, index, layout }) {
-  const { t } = useLang();
-  const [span, aspect] = layout;
-  return (
-    <Reveal as="li" className={`col-span-12 ${span} min-w-0`} delay={(index % 2) * 80}>
-      <a href={`#project-${project.slug}`} className="group block" aria-label={`${project.client} — ${project.title}. ${t('work.open.aria')}`}>
-        <div className={`${aspect} w-full border border-strong bg-sheet flex flex-col justify-between p-5 md:p-8`}>
-          <div className="flex justify-between gap-4 label">
-            <span className="text-accent-ink tabular">{pad(index + 1)}</span>
-            <span className="text-mute text-right">{t('exp.label')}</span>
-          </div>
-          <div className="min-w-0">
-            <p className="label text-graphite">{project.client}</p>
-            <h3 className="display-condensed uppercase text-[clamp(28px,3.6vw,56px)] mt-3 break-words">
-              <span className="card-title">{project.title}</span>
-            </h3>
-          </div>
-          <dl className="grid sm:grid-cols-2 gap-x-6 gap-y-3 border-t border-rule pt-4">
-            <div>
-              <dt className="label text-mute">{t('exp.period')}</dt>
-              <dd className="text-[16px] mt-1 tabular">{project.years}</dd>
-            </div>
-            <div>
-              <dt className="label text-mute">{t('exp.focus')}</dt>
-              <dd className="text-[16px] mt-1">{project.focus}</dd>
-            </div>
-          </dl>
-        </div>
-        <span className="label inline-flex items-center gap-2 mt-4 text-accent-ink opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 transition-all">
-          {t('exp.read')} <Arrow />
-        </span>
-      </a>
-    </Reveal>
-  );
-}
-
 function ProjectCard({ project, index, layout }) {
-  if (project.kind === 'experience') return <ExperienceCard project={project} index={index} layout={layout} />;
   const { t } = useLang();
   const [span, aspect] = layout;
   return (
